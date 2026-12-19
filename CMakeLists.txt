@@ -35,13 +35,13 @@ juce_add_plugin(RescateDeVoz
     COPY_PLUGIN_AFTER_BUILD     FALSE)
 
 target_sources(RescateDeVoz PRIVATE
-    Source/PluginProcessor.cpp
-    Source/PluginProcessor.h
-    Source/PluginEditor.cpp
-    Source/PluginEditor.h
-    Source/VoiceRescueDSP.h)
+    PluginProcessor.cpp
+    PluginProcessor.h
+    PluginEditor.cpp
+    PluginEditor.h
+    VoiceRescueDSP.h)
 
-target_include_directories(RescateDeVoz PRIVATE Source)
+target_include_directories(RescateDeVoz PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
 target_compile_definitions(RescateDeVoz PUBLIC
     JUCE_WEB_BROWSER=0
@@ -60,6 +60,7 @@ target_link_libraries(RescateDeVoz
 # Pruebas del motor de audio (sin JUCE):  cmake -B build -DRESCATE_BUILD_TESTS=ON
 option(RESCATE_BUILD_TESTS "Compilar las pruebas del motor de audio" OFF)
 if(RESCATE_BUILD_TESTS)
-    add_executable(dsp_test tests/dsp_test.cpp)
-    target_include_directories(dsp_test PRIVATE Source)
+    add_executable(dsp_test dsp_test.cpp)
+    target_include_directories(dsp_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 endif()
+

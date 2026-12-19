@@ -36,11 +36,11 @@ saturación suave que con recorte duro.
 
 Pruebas automáticas con voces sintéticas (no con grabaciones reales, así que tu resultado puede variar):
 
-* Un tono pasado por saturación *tanh*: Reparar bajó la distorsión armónica de −25 dB a −55 dB cuando
+- Un tono pasado por saturación *tanh*: Reparar bajó la distorsión armónica de −25 dB a −55 dB cuando
   se ajustó a la profundidad correcta (con Reparar al máximo se pasa y vuelve a distorsionar: ajusta de oído).
-* Voz saturada suavemente: Reparar la acercó a la voz limpia entre 1.4 y 5.6 dB (SDR).
-* Cuerpo: +4.4 dB en graves sin tocar los agudos. Saturación: sin aliasing apreciable (−99 dB).
-* Latencia: 31 muestras (0.7 ms a 44.1 kHz); el plugin se la informa a REAPER para compensarla.
+- Voz saturada suavemente: Reparar la acercó a la voz limpia entre 1.4 y 5.6 dB (SDR).
+- Cuerpo: +4.4 dB en graves sin tocar los agudos. Saturación: sin aliasing apreciable (−99 dB).
+- Latencia: 31 muestras (0.7 ms a 44.1 kHz); el plugin se la informa a REAPER para compensarla.
 
 ---
 
@@ -50,14 +50,14 @@ No necesitas instalar compiladores: GitHub compila el plugin por ti en sus servi
 
 1. Crea una cuenta gratuita en <https://github.com> y un repositorio nuevo (por ejemplo `rescate-de-voz`).
 2. Sube **todo el contenido de esta carpeta** al repositorio. Incluye la carpeta oculta `.github`.
-   * Por la web: *Add file → Upload files* y arrastra la carpeta. Si `.github` no aparece en el repositorio,
+   - Por la web: *Add file → Upload files* y arrastra la carpeta. Si `.github` no aparece en el repositorio,
      crea el archivo a mano con *Add file → Create new file*, escribe `.github/workflows/build.yml` como nombre
      y pega el contenido del archivo `build.yml` incluido aquí.
-   * O con Git:
+   - O con Git:
      ```
      git init && git add . && git commit -m "Rescate de Voz"
      git branch -M main
-     git remote add origin https://github.com/TU_USUARIO/rescate-de-voz.git
+     git remote add origin [https://github.com/TU_USUARIO/rescate-de-voz.git](https://github.com/TU_USUARIO/rescate-de-voz.git)
      git push -u origin main
      ```
 3. Abre la pestaña **Actions** del repositorio. El flujo **Compilar VST3** empieza solo (tarda unos 10–15 minutos
@@ -70,7 +70,7 @@ No necesitas instalar compiladores: GitHub compila el plugin por ti en sus servi
 **Windows:** descomprime el archivo descargado y copia la carpeta `Rescate de Voz.vst3` a
 `C:\Program Files\Common Files\VST3\`.
 
-**macOS:** descomprime `Rescate-de-Voz-macOS.zip` y copia `Rescate de Voz.vst3` a
+**macOS:** descomprime `Rescate de Voz-macOS.zip` y copia `Rescate de Voz.vst3` a
 `~/Library/Audio/Plug-Ins/VST3/`. Como no está firmado por Apple, si macOS lo bloquea abre Terminal y ejecuta:
 `xattr -cr "$HOME/Library/Audio/Plug-Ins/VST3/Rescate de Voz.vst3"`
 
@@ -82,11 +82,11 @@ saturador que distorsionó la voz.
 
 ## Para desarrolladores
 
-* `Source/VoiceRescueDSP.h`: motor de audio, sin dependencias de JUCE.
-* `Source/PluginProcessor.*` y `Source/PluginEditor.*`: plugin y interfaz (JUCE 8).
-* `tests/dsp_test.cpp`: pruebas del motor. Ejecutar:
-  `g++ -O2 -std=c++17 -I Source tests/dsp_test.cpp -o dsp_test && ./dsp_test`
-* Compilar en local: `cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release`.
+- `VoiceRescueDSP.h`: motor de audio, sin dependencias de JUCE.
+- `PluginProcessor.*` y `PluginEditor.*`: plugin y interfaz (JUCE 8).
+- `dsp_test.cpp`: pruebas del motor. Ejecutar:
+  `g++ -O2 -std=c++17 dsp_test.cpp -o dsp_test && ./dsp_test`
+- Compilar en local: `cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release`.
 
 **Licencia de JUCE:** el plugin usa JUCE, que es AGPLv3 o de pago. Para uso personal no hay problema;
 si algún día lo distribuyes o lo vendes, tendrás que publicar el código bajo AGPLv3 o comprar una licencia de JUCE.
