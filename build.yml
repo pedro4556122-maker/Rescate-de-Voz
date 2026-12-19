@@ -1,0 +1,65 @@
+name: Compilar VST3
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:   # permite lanzarlo a mano desde la pestana "Actions"
+
+jobs:
+  pruebas-motor:
+    name: Pruebas del motor de audio
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar y ejecutar pruebas
+        run: |
+          g++ -O2 -std=c++17 -I Source tests/dsp_test.cpp -o dsp_test
+          ./dsp_test
+
+  vst3:
+    name: VST3 para ${{ matrix.nombre }}
+    needs: pruebas-motor
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            nombre: Windows
+          - os: macos-latest
+            nombre: macOS
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+
+      - name: Empaquetar (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -R "build/RescateDeVoz_artefacts/Release/VST3/Rescate de Voz.vst3" dist/
+          ls -R dist | head -20
+
+      - name: Empaquetar (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -R "build/RescateDeVoz_artefacts/Release/VST3/Rescate de Voz.vst3" dist/
+          codesign --force --deep --sign - "dist/Rescate de Voz.vst3"
+          ditto -c -k --keepParent "dist/Rescate de Voz.vst3" "dist/Rescate-de-Voz-macOS.zip"
+          rm -rf "dist/Rescate de Voz.vst3"
+          ls -la dist
+
+      - name: Subir el plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rescate-de-Voz-VST3-${{ matrix.nombre }}
+          path: dist/
+          if-no-files-found: error
